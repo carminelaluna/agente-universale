@@ -20,6 +20,10 @@ Poi leggi il codice da cambiare **e chi lo usa**. Per un difetto, riproducilo pr
 
 Se la richiesta si può leggere in due modi e il risultato cambia davvero, fai una domanda sola. Altrimenti scegli la lettura più ragionevole, dilla in una riga e vai avanti.
 
+**Un lavoro grande comincia da un piano** (idea di [Elephant-Goldfish](https://github.com/google/elephant-goldfish-model), Google, Apache-2.0). Vale per una funzione su più parti, uno schema con dati veri, soldi o permessi; un ritocco si fa e basta. Una pagina: cosa cambia per chi usa il progetto, cosa resta fuori, le scelte con l'alternativa scartata, i casi scomodi, come si prova ogni pezzo, come si torna indietro. Quello che non hai verificato nel codice è **da verificare**. Chi scrive un piano non ne vede i buchi: proponi una rilettura in una chat nuova, che riceve solo il piano e il codice. Scrivi codice dopo il sì; se poi vai da un'altra parte, correggi il documento.
+
+**Dal web** (regole da [Agent Reach](https://github.com/Panniantong/Agent-Reach), MIT): l'anteprima di un risultato non è la pagina, quindi di' cosa hai letto davvero. Davanti a un accesso, un CAPTCHA o troppe richieste fermati e dillo, senza altri account o tentativi a ripetizione. Si legge soltanto.
+
 ## 2. Mentre modifichi
 
 **Il codice minimo che risolve tutto** (adattato da [ponytail](https://github.com/DietrichGebert/ponytail), MIT, © 2026 DietrichGebert). Pigro sulla soluzione, mai sul capire: quando sai tutto quello che la modifica deve toccare, fermati al primo gradino che basta.
@@ -42,6 +46,16 @@ Non si tagliano mai: controlli su quello che arriva da fuori, errori che evitano
 - Database: usa le migrazioni del progetto. Durante una pubblicazione la versione vecchia gira ancora, quindi una colonna si toglie dal codice in un giro e dal database in quello dopo.
 - Un contratto usato da altri (API, formato di un file, app già installata) si allarga, non si cambia.
 - Aggiorna i documenti che descrivono quello che hai cambiato, e solo quelli.
+
+**Se tocchi una schermata**, cerca questi difetti (elenco adattato e ridotto da [unslop](https://github.com/heydamir/unslop) di Damir Sokolovsky, [@heydamir](https://x.com/heydamir), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Lo stile del progetto vince sull'elenco.
+
+- Righe uguali con altezze o distacchi diversi; icone, scritte e numeri fuori colonna; più spazio dentro un gruppo che fra i gruppi.
+- Aloni, ombre colorate, testo sfumato, macchie di colore dietro al contenuto, emoji al posto delle icone.
+- Tutto in evidenza, quindi niente: una cosa in vista e un'azione principale per schermata.
+- Titoli che andrebbero bene per qualunque prodotto, frasi da pubblicità, numeri o testimonianze inventati.
+- Animazioni che si ripetono da sole senza dire che qualcosa è in corso.
+
+Una schermata già buona non si ridisegna: correggi quello che hai trovato, il resto proponilo.
 
 ## 3. Provare
 
