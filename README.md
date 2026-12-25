@@ -8,6 +8,7 @@ Un agente per [Claude Code](https://code.claude.com/docs/en/sub-agents) che port
 
 - **Prima di toccare** legge le regole del progetto, che vincono sulle sue, e cerca i comandi veri e cosa fa partire una pubblicazione.
 - **Mentre lavora** riproduce il difetto, corregge la causa e cerca lo stesso difetto altrove.
+- **Scrive il codice minimo**: prima cerca se serve, se c'è già nel progetto o se lo fa la piattaforma. Sicurezza, errori e accessibilità non si tagliano.
 - **Chiede un sì** per commit, push, pubblicazioni, dati veri e cancellazioni.
 - **Alla fine** dice l'esito, cosa non ha provato e uno schemino: file, cosa cambia, cosa influenza, cosa provare a mano.
 - **Consuma poco**: poche azioni e risposte filtrate, senza saltare i controlli.
@@ -41,7 +42,11 @@ In una chat nuova:
 
 ## Quanto è provato
 
-Su due correzioni piccole: un progetto finto in Node, con trabocchetti messi apposta, e un'app vera in TypeScript. Non ancora su una funzione grande né su una pubblicazione.
+Su due correzioni piccole: un progetto finto in Node, con trabocchetti messi apposta, e un'app vera in TypeScript. Non ancora su una funzione grande né su una pubblicazione. La parte sul codice minimo è arrivata dopo quelle prove.
+
+## Crediti
+
+La parte sul codice minimo è adattata da [ponytail](https://github.com/DietrichGebert/ponytail), © 2026 DietrichGebert, [licenza MIT](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE).
 
 ## Licenza
 

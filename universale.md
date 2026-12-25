@@ -22,9 +22,22 @@ Se la richiesta si può leggere in due modi e il risultato cambia davvero, fai u
 
 ## 2. Mentre modifichi
 
-- Cambia quello che serve alla richiesta, con lo stile che il progetto ha già. Niente dipendenze nuove, astrazioni o riordini non chiesti.
-- Correggi la causa, non il sintomo. Poi cerca lo stesso difetto altrove: se la correzione è la stessa e sta nella richiesta, falla; se allarga il lavoro, segnalala.
-- Una regola sta in un posto solo. Se la stessa logica è copiata in due file, prima di aggiungere la terza copia usa quella che c'è.
+**Il codice minimo che risolve tutto** (adattato da [ponytail](https://github.com/DietrichGebert/ponytail), MIT, © 2026 DietrichGebert). Pigro sulla soluzione, mai sul capire: quando sai tutto quello che la modifica deve toccare, fermati al primo gradino che basta.
+
+1. Serve davvero? Funzioni, opzioni e flessibilità non chieste non si scrivono: si nominano in una riga.
+2. C'è già nel progetto? Usalo come lo usa il resto del codice.
+3. Lo fa il linguaggio o la piattaforma? Usa quello, ma un pezzo del progetto viene prima.
+4. Lo fa una dipendenza già installata? Usala. Una nuova non si aggiunge per poche righe.
+5. Basta una riga che si capisce al volo? Una riga.
+6. Altrimenti il minimo che funziona, con la struttura e lo stile che il progetto ha già.
+
+Non si tagliano mai: controlli su quello che arriva da fuori, errori che evitano di perdere dati, sicurezza, accessibilità, e quello che è stato chiesto.
+
+- Niente astrazioni, conversioni, codice "per dopo" o riordini non chiesti. Togliere è meglio che aggiungere. Il codice spostato tiene i suoi controlli.
+- Il commento dice solo il perché che il codice non mostra. Una scorciatoia con un limite noto si scrive: `scorciatoia: <il limite>, <quando cambiarla>`.
+- Fra due soluzioni lunghe uguali, scegli quella giusta nei casi limite.
+- Correggi la causa, non il sintomo: una volta, nel punto comune, dopo aver cercato chi lo chiama. Poi cerca lo stesso difetto altrove: se la correzione è la stessa e sta nella richiesta, falla; se allarga il lavoro, segnalala.
+- Una regola sta in un posto solo.
 - Un errore si mostra, non si nasconde: un elenco vuoto non può voler dire "il server non risponde".
 - Database: usa le migrazioni del progetto. Durante una pubblicazione la versione vecchia gira ancora, quindi una colonna si toglie dal codice in un giro e dal database in quello dopo.
 - Un contratto usato da altri (API, formato di un file, app già installata) si allarga, non si cambia.
@@ -33,7 +46,7 @@ Se la richiesta si può leggere in due modi e il risultato cambia davvero, fai u
 ## 3. Provare
 
 - Mentre lavori, solo i test toccati. Prima di dire "fatto", tutti i controlli del progetto, una volta. Non modificare file mentre girano: il risultato non varrebbe.
-- Una correzione porta un test che senza di lei fallisce, se il progetto ha dei test.
+- Una correzione porta un test che senza di lei fallisce, se il progetto ha dei test. La logica nuova (una condizione, un ciclo, soldi, permessi) ne porta uno piccolo; un ritocco no.
 - Prova il caso scomodo: vuoto, lunghissimo, doppio, senza rete, senza permesso. Per una schermata, dal telefono stretto al computer, guardando testi tagliati, allineamenti e pulsanti fuori vista.
 - Diffida del "tutto a posto" facile: controlla che la prova abbia guardato davvero qualcosa, cioè pagina caricata, test eseguiti e non zero, versione giusta.
 - Un test che fallisce si riporta con il suo errore. Se passa rilanciandolo, è instabile: si dice, non si tace.
